@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Class - Weekly Timetable Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>📚 Smart Class</h1>
+                <p>Weekly Timetable Scheduler</p>
+            </div>
+
+            <!-- Subjects Section -->
+            <div class="section">
+                <h2>Subjects</h2>
+                <div id="subjectsList"></div>
+                <button class="btn btn-secondary" id="addSubjectBtn">+ Add Subject</button>
+            </div>
+
+            <!-- Weekly Once Items -->
+            <div class="section">
+                <h2>Weekly Once</h2>
+                <div class="weekly-items">
+                    <div class="weekly-item">
+                        <span>👨‍🏫 Mentor</span>
+                    </div>
+                    <div class="weekly-item">
+                        <span>📖 Library</span>
+                    </div>
+                    <div class="weekly-item">
+                        <span>💼 Internship</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="section actions">
+                <button class="btn btn-primary" id="generateBtn">🎲 Auto-Generate</button>
+                <button class="btn btn-secondary" id="clearBtn">🗑️ Clear Schedule</button>
+                <button class="btn btn-secondary" id="exportBtn">📥 Export CSV</button>
+                <button class="btn btn-secondary" id="printBtn">🖨️ Print</button>
+            </div>
+
+            <div class="footer-note">
+                <small>💡 Click any cell to edit</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="timetable-wrapper">
+                <table class="timetable" id="timetable">
+                    <thead>
+                        <tr>
+                            <th class="time-col">Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                            <th>Saturday</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timetableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Subject -->
+    <div class="modal" id="subjectModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Add Subject</h3>
+            <input type="text" id="subjectNameInput" placeholder="Subject Name" maxlength="30">
+            <input type="number" id="subjectCountInput" placeholder="Weekly Count" min="1" max="35">
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="saveSubjectBtn">Save</button>
+                <button class="btn btn-secondary" id="cancelSubjectBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Editing Cell -->
+    <div class="modal" id="cellModal">
+        <div class="modal-content">
+            <h3>Edit Slot</h3>
+            <select id="cellSelectInput">
+                <option value="">-- Select --</option>
+            </select>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="saveCellBtn">Save</button>
+                <button class="btn btn-danger" id="clearCellBtn">Clear</button>
+                <button class="btn btn-secondary" id="cancelCellBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
